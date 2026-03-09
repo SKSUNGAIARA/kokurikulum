@@ -213,7 +213,7 @@ body {
             </div>
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse admin-table">
-                    <thead><tr><th>Tarikh (Timestamp)</th><th>Tajuk</th><th>Status</th><th>Tindakan</th></tr></thead>
+                    <thead><tr><th>Tarikh (Timestamp)</th><th>Tajuk</th><th class="text-center">PDF</th><th>Status</th><th>Tindakan</th></tr></thead>
                     <tbody id="searchTableBody"></tbody>
                 </table>
             </div>
@@ -332,12 +332,14 @@ body {
                         <!-- Senarai Peserta (Dipindahkan ke atas Objektif) -->
                         <div>
                             <label class="block text-xs font-bold text-slate-500 uppercase mb-1 text-indigo-600">Senarai Kehadiran / Ahli Panitia</label>
-                            <div class="flex gap-2 mb-2">
-                                <select id="inputPesertaDropdown" class="flex-grow rounded-lg border-indigo-100 bg-indigo-50 p-2.5 border text-sm focus:bg-white focus:border-indigo-500">
+                            <div class="flex flex-col gap-2 mb-2">
+                                <select id="inputPesertaDropdown" class="w-full rounded-lg border-indigo-100 bg-indigo-50 p-2.5 border text-sm focus:bg-white focus:border-indigo-500">
                                     <option value="">-- Pilih Nama Guru --</option>
                                 </select>
-                                <button type="button" onclick="addPeserta()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 rounded-lg text-xs font-bold transition-colors"><i class="fas fa-plus mr-1"></i> Tambah</button>
-                                <button type="button" onclick="addAllPeserta()" class="bg-teal-600 hover:bg-teal-700 text-white px-3 py-2 rounded-lg text-xs font-bold transition-colors"><i class="fas fa-users mr-1"></i> Semua</button>
+                                <div class="flex gap-2">
+                                    <button type="button" onclick="addPeserta()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 rounded-lg text-xs font-bold transition-colors"><i class="fas fa-plus mr-1"></i> Tambah</button>
+                                    <button type="button" onclick="addAllPeserta()" class="bg-teal-600 hover:bg-teal-700 text-white px-3 py-2 rounded-lg text-xs font-bold transition-colors"><i class="fas fa-users mr-1"></i> Semua</button>
+                                </div>
                             </div>
                             <!-- Container for selected names -->
                             <div id="selectedPesertaContainer" class="flex flex-wrap gap-2 mt-2 p-3 border border-indigo-100 rounded-lg min-h-[50px] bg-slate-50">
@@ -350,12 +352,14 @@ body {
                         <!-- Amalan Pendidikan Sivik (Add-on) -->
                         <div>
                             <label class="block text-xs font-bold text-slate-500 uppercase mb-1 text-rose-600">Amalan Pendidikan Sivik</label>
-                            <div class="flex gap-2 mb-2">
-                                <select id="inputFocusDropdown" class="flex-grow rounded-lg border-rose-100 bg-rose-50 p-2.5 border text-sm focus:bg-white focus:border-rose-500">
+                            <div class="flex flex-col gap-2 mb-2">
+                                <select id="inputFocusDropdown" class="w-full rounded-lg border-rose-100 bg-rose-50 p-2.5 border text-sm focus:bg-white focus:border-rose-500">
                                     <option value="">-- Pilih Amalan Sivik --</option>
                                 </select>
-                                <button type="button" onclick="addFocus()" class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-2 rounded-lg text-xs font-bold transition-colors"><i class="fas fa-plus mr-1"></i> Tambah</button>
-                                <button type="button" onclick="addAllFocus()" class="bg-rose-500 hover:bg-rose-600 text-white px-3 py-2 rounded-lg text-xs font-bold transition-colors"><i class="fas fa-list-ul mr-1"></i> Semua</button>
+                                <div class="flex gap-2">
+                                    <button type="button" onclick="addFocus()" class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-2 rounded-lg text-xs font-bold transition-colors"><i class="fas fa-plus mr-1"></i> Tambah</button>
+                                    <button type="button" onclick="addAllFocus()" class="bg-rose-500 hover:bg-rose-600 text-white px-3 py-2 rounded-lg text-xs font-bold transition-colors"><i class="fas fa-list-ul mr-1"></i> Semua</button>
+                                </div>
                             </div>
                             <div id="selectedFocusContainer" class="flex flex-wrap gap-2 mt-2 p-3 border border-rose-100 rounded-lg min-h-[50px] bg-slate-50">
                                 <p class="text-xs text-slate-400 italic w-full text-center py-1">Tiada amalan sivik dipilih.</p>
@@ -365,12 +369,14 @@ body {
                         <!-- Penerapan Aras KBAT (Add-on) -->
                         <div>
                             <label class="block text-xs font-bold text-slate-500 uppercase mb-1 text-emerald-600">Penerapan Aras KBAT</label>
-                            <div class="flex gap-2 mb-2">
-                                <select id="inputImproveDropdown" class="flex-grow rounded-lg border-emerald-100 bg-emerald-50 p-2.5 border text-sm focus:bg-white focus:border-emerald-500">
+                            <div class="flex flex-col gap-2 mb-2">
+                                <select id="inputImproveDropdown" class="w-full rounded-lg border-emerald-100 bg-emerald-50 p-2.5 border text-sm focus:bg-white focus:border-emerald-500">
                                     <option value="">-- Pilih Aras KBAT --</option>
                                 </select>
-                                <button type="button" onclick="addImprove()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 rounded-lg text-xs font-bold transition-colors"><i class="fas fa-plus mr-1"></i> Tambah</button>
-                                <button type="button" onclick="addAllImprove()" class="bg-emerald-500 hover:bg-emerald-600 text-white px-3 py-2 rounded-lg text-xs font-bold transition-colors"><i class="fas fa-list-ul mr-1"></i> Semua</button>
+                                <div class="flex gap-2">
+                                    <button type="button" onclick="addImprove()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 rounded-lg text-xs font-bold transition-colors"><i class="fas fa-plus mr-1"></i> Tambah</button>
+                                    <button type="button" onclick="addAllImprove()" class="bg-emerald-500 hover:bg-emerald-600 text-white px-3 py-2 rounded-lg text-xs font-bold transition-colors"><i class="fas fa-list-ul mr-1"></i> Semua</button>
+                                </div>
                             </div>
                             <div id="selectedImproveContainer" class="flex flex-wrap gap-2 mt-2 p-3 border border-emerald-100 rounded-lg min-h-[50px] bg-slate-50">
                                 <p class="text-xs text-slate-400 italic w-full text-center py-1">Tiada KBAT dipilih.</p>
@@ -380,12 +386,14 @@ body {
                         <!-- Pelaksanaan Aktiviti PIKeBM (Add-on) -->
                         <div>
                             <label class="block text-xs font-bold text-slate-500 uppercase mb-1 text-amber-600">Pelaksanaan Aktiviti PIKeBM</label>
-                            <div class="flex gap-2 mb-2">
-                                <select id="inputShareDropdown" class="flex-grow rounded-lg border-amber-100 bg-amber-50 p-2.5 border text-sm focus:bg-white focus:border-amber-500">
+                            <div class="flex flex-col gap-2 mb-2">
+                                <select id="inputShareDropdown" class="w-full rounded-lg border-amber-100 bg-amber-50 p-2.5 border text-sm focus:bg-white focus:border-amber-500">
                                     <option value="">-- Pilih Aktiviti PIKeBM --</option>
                                 </select>
-                                <button type="button" onclick="addShare()" class="bg-amber-600 hover:bg-amber-700 text-white px-3 py-2 rounded-lg text-xs font-bold transition-colors"><i class="fas fa-plus mr-1"></i> Tambah</button>
-                                <button type="button" onclick="addAllShare()" class="bg-amber-500 hover:bg-amber-600 text-white px-3 py-2 rounded-lg text-xs font-bold transition-colors"><i class="fas fa-list-ul mr-1"></i> Semua</button>
+                                <div class="flex gap-2">
+                                    <button type="button" onclick="addShare()" class="bg-amber-600 hover:bg-amber-700 text-white px-3 py-2 rounded-lg text-xs font-bold transition-colors"><i class="fas fa-plus mr-1"></i> Tambah</button>
+                                    <button type="button" onclick="addAllShare()" class="bg-amber-500 hover:bg-amber-600 text-white px-3 py-2 rounded-lg text-xs font-bold transition-colors"><i class="fas fa-list-ul mr-1"></i> Semua</button>
+                                </div>
                             </div>
                             <div id="selectedShareContainer" class="flex flex-wrap gap-2 mt-2 p-3 border border-amber-100 rounded-lg min-h-[50px] bg-slate-50">
                                 <p class="text-xs text-slate-400 italic w-full text-center py-1">Tiada aktiviti PIKeBM dipilih.</p>
@@ -524,19 +532,20 @@ body {
                         </div>
                        
                         <!-- Footer Page 2 (Tandatangan & Disemak Oleh) -->
-                        <div class="mt-8 pt-4 border-t-2 border-slate-300 flex justify-between items-end">
-                            <div class="flex gap-16 md:gap-50">
-                                <div class="w-48">
-                                    <p class="text-[10px] text-slate-500 mb-1 uppercase tracking-wide font-bold">Disediakan Oleh:</p>
-                                    <p id="prevNama" class="text-sm font-bold text-slate-900 uppercase mt-8">...</p>
+                        <div class="mt-8 pt-4 border-t-2 border-slate-300 flex flex-col justify-between h-full">
+                            <div class="flex gap-24 justify-center mt-4">
+                                <div class="w-48 text-center">
+                                    <p class="text-[10px] text-slate-500 mb-1 uppercase tracking-wide font-bold text-left">Disediakan Oleh:</p>
+                                    <p id="prevNama" class="text-sm font-bold text-slate-900 uppercase mt-12 text-left">...</p>
+                                    <div class="mt-1 border-b border-slate-400 w-full"></div>
                                 </div>
-                                <div class="w-48">
-                                    <p class="text-[10px] text-slate-500 mb-1 uppercase tracking-wide font-bold">Disemak Oleh:</p>
+                                <div class="w-48 text-center">
+                                    <p class="text-[10px] text-slate-500 mb-1 uppercase tracking-wide font-bold text-left">Disemak Oleh:</p>
                                     <!-- Line kosong untuk signature & cop -->
-                                    <div class="mt-12 border-b-2 border-dotted border-slate-400 w-full"></div>
+                                    <div class="mt-[4.5rem] border-b-2 border-dotted border-slate-400 w-full"></div>
                                 </div>
                             </div>
-                            <p class="text-[10px] text-slate-500 font-medium">© All Right Reserved by SK FELCRA SUNGAI ARA</p>
+                            <p class="text-[10px] text-slate-500 font-medium text-right mt-4">© All Right Reserved by SK FELCRA SUNGAI ARA</p>
                         </div>
                     </div>
 
@@ -1245,8 +1254,14 @@ body {
             reports.forEach(report => {
                 const dateStr = formatDateOnly(report.timestamp);
                 const statusBadge = report.status === 'HANTAR' ? '<span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded font-bold">HANTAR</span>' : (report.status === 'TELAH DISEMAK' ? '<span class="bg-teal-100 text-teal-800 text-xs px-2 py-1 rounded font-bold">DISEMAK</span>' : '<span class="bg-slate-100 text-slate-600 text-xs px-2 py-1 rounded font-bold">DRAFT</span>');
+                
+                let linkHtml = '<span class="text-slate-300 text-xs">-</span>';
+                if (report.pdfLink && report.pdfLink.startsWith('http')) {
+                    linkHtml = `<a href="${report.pdfLink}" target="_blank" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-rose-50 text-rose-600 hover:bg-rose-100 border border-rose-100" title="Lihat PDF"><i class="fas fa-file-pdf"></i></a>`;
+                }
+
                 const tr = document.createElement('tr');
-                tr.innerHTML = `<td>${dateStr}</td><td class="font-medium">${report.tajuk}</td><td>${statusBadge}</td><td><div class="flex gap-2"><button onclick='loadReportForEdit(${JSON.stringify(report)})' class="bg-blue-500 text-white px-2 py-1 rounded text-xs hover:bg-blue-600"><i class="fas fa-edit"></i></button><button onclick="deleteReport('${report.rowIndex}')" class="bg-red-500 text-white px-2 py-1 rounded text-xs hover:bg-red-600"><i class="fas fa-trash"></i></button></div></td>`;
+                tr.innerHTML = `<td>${dateStr}</td><td class="font-medium">${report.tajuk}</td><td class="text-center">${linkHtml}</td><td>${statusBadge}</td><td><div class="flex gap-2"><button onclick='loadReportForEdit(${JSON.stringify(report).replace(/'/g, "&#39;")})' class="bg-blue-500 text-white px-2 py-1 rounded text-xs hover:bg-blue-600"><i class="fas fa-edit"></i></button><button onclick="deleteReport('${report.rowIndex}')" class="bg-red-500 text-white px-2 py-1 rounded text-xs hover:bg-red-600"><i class="fas fa-trash"></i></button></div></td>`;
                 tbody.appendChild(tr);
             });
             panel.style.display = 'block'; panel.scrollIntoView({ behavior: 'smooth' });
