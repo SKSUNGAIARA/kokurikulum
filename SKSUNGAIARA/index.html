@@ -50,16 +50,17 @@ body {
     background-color: #f1f5f9;
 }
 
-/* A4 page wrapper - Memastikan saiz sentiasa teguh 210mm tanpa mengira peranti */
+/* A4 page wrapper */
 .a4-page, .page, .sheet, .print-page, #pageOne, #pageTwo, .pdf-attachment-page {
-    width: 210mm !important;
-    min-width: 210mm !important;
-    min-height: 297mm !important;
+    width: 100%;
+    max-width: 210mm;
+    min-height: 290mm;       /* full A4 */
+    max-height: 290mm;       /* fixed A4 height */
     height: auto !important; /* allow content flex */
     overflow: hidden !important; /* hide overflow */
     padding: 12mm;           /* standard padding */
     box-sizing: border-box;
-    background-color: #fffbeb; /* Beige Cream Background */
+    background-color: #fffbeb; /* CHANGED: Beige Cream Background */
     margin: 0 auto;
     position: relative;
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
@@ -71,15 +72,6 @@ body {
 
 /* Spacing between pages in preview */
 .a4-page { margin-bottom: 3mm !important; }
-
-/* Responsive Scale Wrapper */
-#pdfContent {
-    transform-origin: top center;
-    width: 210mm;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-}
 
 /* ===== Artistic Boxes ===== */
 .artistic-box {
@@ -182,28 +174,28 @@ body {
         </div>
     </div>
    
-    <!-- Navigation Bar (Disusun untuk mesra Mobile & Desktop) -->
+    <!-- Navigation Bar -->
     <nav class="bg-gradient-to-r from-teal-800 to-indigo-900 shadow-lg sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16 md:h-20 items-center">
-                <div class="flex items-center gap-2 md:gap-4">
-                    <div class="bg-white p-1 rounded-full shadow-md w-10 h-10 md:w-12 md:h-12 flex items-center justify-center">
-                        <img src="https://i.postimg.cc/tTCKbhxN/blobhttpsweb-whatsapp-comef1f2f0d-01df-4591-9cfe-1a7607af17de-(1).png" alt="School Logo" class="h-8 w-8 md:h-10 md:w-10 object-contain">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center gap-4">
+                    <div class="bg-white p-1 rounded-full shadow-md">
+                        <img src="https://i.postimg.cc/tTCKbhxN/blobhttpsweb-whatsapp-comef1f2f0d-01df-4591-9cfe-1a7607af17de-(1).png" alt="School Logo" class="h-12 w-12 object-contain">
                     </div>
-                    <div class="text-white flex flex-col">
-                        <h1 class="text-[11px] sm:text-sm md:text-xl font-bold tracking-tight leading-none">LAPORAN KOKURIKULUM</h1>
-                        <span class="text-[8px] sm:text-[10px] md:text-xs text-teal-100 font-medium tracking-wider mt-0.5">SK FELCRA SUNGAI ARA</span>
+                    <div class="text-white hidden md:block">
+                        <h1 class="text-lg md:text-xl font-bold tracking-tight leading-none">LAPORAN KOKURIKULUM</h1>
+                        <span class="text-xs text-teal-100 font-medium tracking-wider">SK FELCRA SUNGAI ARA</span>
                     </div>
                 </div>
-                <div class="flex gap-1.5 md:gap-3 items-center">
-                     <button onclick="openAdminAuth()" class="bg-slate-800 hover:bg-slate-900 text-white px-2.5 py-1.5 md:px-4 md:py-2.5 rounded-full shadow-md transition-all flex items-center gap-1.5 text-[10px] md:text-sm font-bold border border-slate-600">
-                        <i class="fas fa-user-shield"></i> <span class="hidden md:inline">Admin</span>
+                <div class="flex gap-2 md:gap-3 items-center">
+                     <button onclick="openAdminAuth()" class="bg-slate-800 hover:bg-slate-900 text-white px-4 py-2.5 rounded-full shadow-md transition-all flex items-center gap-2 text-xs md:text-sm font-bold border border-slate-600">
+                        <i class="fas fa-user-shield"></i> Admin
                     </button>
-                     <button onclick="startSearch()" class="bg-amber-500 hover:bg-amber-600 text-white px-2.5 py-1.5 md:px-4 md:py-2.5 rounded-full shadow-md transition-all flex items-center gap-1.5 text-[10px] md:text-sm font-bold border border-amber-400">
-                        <i class="fas fa-search"></i> <span class="hidden md:inline">Cari/Edit</span>
+                     <button onclick="startSearch()" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2.5 rounded-full shadow-md transition-all flex items-center gap-2 text-xs md:text-sm font-bold border border-amber-400">
+                        <i class="fas fa-search"></i> Carian / Edit
                     </button>
-                     <button onclick="handleSubmission()" class="bg-indigo-500 hover:bg-indigo-600 text-white px-2.5 py-1.5 md:px-4 md:py-2.5 rounded-full shadow-lg shadow-indigo-400/50 transition-all flex items-center gap-1.5 text-[10px] md:text-sm font-bold border border-indigo-400">
-                        <i class="fas fa-file-pdf"></i> <span class="hidden md:inline">Simpan PDF</span>
+                     <button onclick="handleSubmission()" class="bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-2.5 rounded-full shadow-lg shadow-indigo-400/50 transition-all flex items-center gap-2 text-xs md:text-sm font-bold border border-indigo-400">
+                        <i class="fas fa-file-pdf"></i> Simpan & Jana PDF
                     </button>
                 </div>
             </div>
@@ -211,13 +203,13 @@ body {
     </nav>
 
     <!-- Main Content -->
-    <main class="max-w-7xl mx-auto px-4 py-6 md:py-8 lg:px-8">
+    <main class="max-w-7xl mx-auto px-4 py-8 lg:px-8">
        
         <!-- SEARCH RESULTS -->
-        <div id="searchResultPanel" class="mb-8 bg-white rounded-2xl shadow-lg border border-slate-200 p-4 md:p-6 animate-fade-in">
+        <div id="searchResultPanel" class="mb-8 bg-white rounded-2xl shadow-lg border border-slate-200 p-6 animate-fade-in">
             <div class="flex justify-between items-center mb-4 border-b pb-4">
-                <h2 class="text-lg md:text-xl font-bold text-slate-800"><i class="fas fa-list-ul mr-2 text-amber-500"></i>Hasil Carian Laporan</h2>
-                <button onclick="closeSearchPanel()" class="text-slate-400 hover:text-slate-600 text-sm md:text-base"><i class="fas fa-times"></i> Tutup</button>
+                <h2 class="text-xl font-bold text-slate-800"><i class="fas fa-list-ul mr-2 text-amber-500"></i>Hasil Carian Laporan</h2>
+                <button onclick="closeSearchPanel()" class="text-slate-400 hover:text-slate-600"><i class="fas fa-times"></i> Tutup</button>
             </div>
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse admin-table">
@@ -228,47 +220,47 @@ body {
         </div>
 
         <!-- ADMIN PANEL -->
-        <div id="adminPanel" class="hidden space-y-6 md:space-y-8 animate-fade-in mb-8">
-            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-white p-4 md:p-6 rounded-2xl shadow-sm border border-slate-200 gap-4">
-                <div><h2 class="text-xl md:text-2xl font-bold text-slate-800">Dashboard Admin</h2><p class="text-xs md:text-sm text-slate-500">Analisis Data Laporan & Pangkalan Data</p></div>
-                <button onclick="closeAdmin()" class="text-rose-600 hover:bg-rose-50 px-4 py-2 rounded-lg font-semibold flex items-center gap-2 transition-colors w-full sm:w-auto justify-center"><i class="fas fa-times-circle"></i> Tutup Dashboard</button>
+        <div id="adminPanel" class="hidden space-y-8 animate-fade-in mb-8">
+            <div class="flex justify-between items-center bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div><h2 class="text-2xl font-bold text-slate-800">Dashboard Admin</h2><p class="text-sm text-slate-500">Analisis Data Laporan & Pangkalan Data</p></div>
+                <button onclick="closeAdmin()" class="text-rose-600 hover:bg-rose-50 px-4 py-2 rounded-lg font-semibold flex items-center gap-2 transition-colors"><i class="fas fa-times-circle"></i> Tutup</button>
             </div>
 
             <!-- Stats -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
-                <div class="bg-white p-5 md:p-6 rounded-2xl shadow-sm border-l-4 border-indigo-500 flex items-center justify-between">
-                    <div><p class="text-[10px] md:text-xs font-bold text-slate-400 uppercase tracking-wider">Jumlah Hantar</p><h3 id="statTotal" class="text-2xl md:text-3xl font-bold text-indigo-700 mt-1">0</h3></div>
-                    <div class="bg-indigo-50 p-2.5 md:p-3 rounded-full text-indigo-600"><i class="fas fa-file-invoice text-xl md:text-2xl"></i></div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border-l-4 border-indigo-500 flex items-center justify-between">
+                    <div><p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Jumlah Hantar</p><h3 id="statTotal" class="text-3xl font-bold text-indigo-700 mt-1">0</h3></div>
+                    <div class="bg-indigo-50 p-3 rounded-full text-indigo-600"><i class="fas fa-file-invoice text-2xl"></i></div>
                 </div>
-                <div class="bg-white p-5 md:p-6 rounded-2xl shadow-sm border-l-4 border-emerald-500 flex items-center justify-between">
-                    <div><p class="text-[10px] md:text-xs font-bold text-slate-400 uppercase tracking-wider">Terkini</p><h3 id="statLatest" class="text-xs md:text-sm font-semibold text-emerald-700 mt-1 line-clamp-1">-</h3><p id="statLatestDate" class="text-[10px] md:text-xs text-slate-400 mt-1">-</p></div>
-                    <div class="bg-emerald-50 p-2.5 md:p-3 rounded-full text-emerald-600"><i class="fas fa-history text-xl md:text-2xl"></i></div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border-l-4 border-emerald-500 flex items-center justify-between">
+                    <div><p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Terkini</p><h3 id="statLatest" class="text-sm font-semibold text-emerald-700 mt-1 line-clamp-1">-</h3><p id="statLatestDate" class="text-xs text-slate-400 mt-1">-</p></div>
+                    <div class="bg-emerald-50 p-3 rounded-full text-emerald-600"><i class="fas fa-history text-2xl"></i></div>
                 </div>
-                <div class="bg-white p-5 md:p-6 rounded-2xl shadow-sm border-l-4 border-amber-500 flex items-center justify-between">
-                    <div><p class="text-[10px] md:text-xs font-bold text-slate-400 uppercase tracking-wider">Unit Aktif</p><h3 id="statTopPanitia" class="text-xs md:text-sm font-semibold text-amber-700 mt-1">-</h3></div>
-                    <div class="bg-amber-50 p-2.5 md:p-3 rounded-full text-amber-600"><i class="fas fa-users text-xl md:text-2xl"></i></div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border-l-4 border-amber-500 flex items-center justify-between">
+                    <div><p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Unit Aktif</p><h3 id="statTopPanitia" class="text-sm font-semibold text-amber-700 mt-1">-</h3></div>
+                    <div class="bg-amber-50 p-3 rounded-full text-amber-600"><i class="fas fa-users text-2xl"></i></div>
                 </div>
             </div>
 
             <!-- Charts -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
-                <div class="bg-white p-4 md:p-6 rounded-2xl shadow-sm border border-slate-200 lg:col-span-2">
-                    <h3 class="text-base md:text-lg font-bold text-slate-700 mb-4 flex items-center gap-2"><i class="fas fa-chart-bar text-indigo-500"></i> Statistik Mengikut Unit</h3>
-                    <div class="relative h-48 md:h-64 w-full"><canvas id="chartPanitia"></canvas></div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 lg:col-span-2">
+                    <h3 class="text-lg font-bold text-slate-700 mb-4 flex items-center gap-2"><i class="fas fa-chart-bar text-indigo-500"></i> Statistik Mengikut Unit</h3>
+                    <div class="relative h-64 w-full"><canvas id="chartPanitia"></canvas></div>
                 </div>
-                <div class="bg-white p-4 md:p-6 rounded-2xl shadow-sm border border-slate-200">
-                    <h3 class="text-base md:text-lg font-bold text-slate-700 mb-4 flex items-center gap-2"><i class="fas fa-chart-pie text-teal-500"></i> Pilihan Unit</h3>
-                    <div class="relative h-48 md:h-64 w-full flex justify-center"><canvas id="chartAlat"></canvas></div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <h3 class="text-lg font-bold text-slate-700 mb-4 flex items-center gap-2"><i class="fas fa-chart-pie text-teal-500"></i> Pilihan Unit</h3>
+                    <div class="relative h-64 w-full flex justify-center"><canvas id="chartAlat"></canvas></div>
                 </div>
             </div>
 
             <!-- Data Table -->
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="p-4 md:p-5 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-                    <h3 class="text-base md:text-lg font-bold text-slate-800"><i class="fas fa-table mr-2 text-indigo-500"></i>Senarai Laporan Penuh</h3>
-                    <div class="flex gap-2 items-center w-full sm:w-auto">
+                <div class="p-5 border-b border-slate-200 bg-slate-50 flex justify-between items-center">
+                    <h3 class="text-lg font-bold text-slate-800"><i class="fas fa-table mr-2 text-indigo-500"></i>Senarai Laporan Penuh</h3>
+                    <div class="flex gap-2 items-center">
                         <!-- Filter Dropdown -->
-                        <select id="adminYearFilter" onchange="filterAdminTable()" class="text-xs font-semibold text-slate-600 border border-slate-300 rounded px-2 py-1.5 focus:outline-none focus:border-indigo-500 bg-white flex-grow sm:flex-grow-0">
+                        <select id="adminYearFilter" onchange="filterAdminTable()" class="text-xs font-semibold text-slate-600 border border-slate-300 rounded px-2 py-1.5 focus:outline-none focus:border-indigo-500 bg-white">
                             <option value="all">Semua Tahun</option>
                             <!-- Options populated by JS -->
                         </select>
@@ -297,123 +289,123 @@ body {
         </div>
 
         <!-- USER FORM & PREVIEW -->
-        <div id="userPanel" class="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8">
+        <div id="userPanel" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
             <!-- INPUT FORM -->
-            <div class="lg:col-span-5 xl:col-span-4 space-y-6">
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 md:p-6 relative">
+            <div class="lg:col-span-4 space-y-6">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 relative">
                     <div id="editingBadge" class="hidden absolute top-4 right-4 bg-amber-100 text-amber-700 text-xs font-bold px-2 py-1 rounded border border-amber-200">MODE EDIT</div>
-                    <h2 class="text-base md:text-lg font-bold text-slate-800 mb-6 flex items-center gap-2"><span class="bg-indigo-100 text-indigo-600 p-2 rounded-lg"><i class="fas fa-edit"></i></span> Isi Maklumat Laporan</h2>
+                    <h2 class="text-lg font-bold text-slate-800 mb-6 flex items-center gap-2"><span class="bg-indigo-100 text-indigo-600 p-2 rounded-lg"><i class="fas fa-edit"></i></span> Isi Maklumat Laporan</h2>
                     <form id="LaporanForm" class="space-y-4">
                         <input type="hidden" id="rowIndex" value="">
                         <input type="hidden" id="existingPdfLink" value="">
-                        <div><label class="block text-[10px] md:text-xs font-bold text-slate-500 uppercase mb-1">Tajuk Laporan</label><input type="text" id="inputTajuk" oninput="updatePreview()" class="w-full rounded-lg border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-500 p-2 md:p-2.5 border text-xs md:text-sm" placeholder="Contoh: Learning Walks"></div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+                        <div><label class="block text-xs font-bold text-slate-500 uppercase mb-1">Tajuk Laporan</label><input type="text" id="inputTajuk" oninput="updatePreview()" class="w-full rounded-lg border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-500 p-2.5 border text-sm" placeholder="Contoh: Learning Walks"></div>
+                        <div class="grid grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-[10px] md:text-xs font-bold text-slate-500 uppercase mb-1">Uniform / Persatuan / Sukan</label>
-                                <select id="inputKategori" onchange="updateUnitDropdown(); updatePreview()" class="w-full rounded-lg border-slate-200 bg-slate-50 p-2 md:p-2.5 border text-xs md:text-sm focus:bg-white focus:border-indigo-500" disabled>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Uniform / Persatuan / Sukan</label>
+                                <select id="inputKategori" onchange="updateUnitDropdown(); updatePreview()" class="w-full rounded-lg border-slate-200 bg-slate-50 p-2.5 border text-sm focus:bg-white focus:border-indigo-500" disabled>
                                     <option value="">-- Memuatkan Data... --</option>
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-[10px] md:text-xs font-bold text-slate-500 uppercase mb-1">Pilih Unit</label>
-                                <select id="inputUnit" onchange="updatePreview()" class="w-full rounded-lg border-slate-200 bg-slate-50 p-2 md:p-2.5 border text-xs md:text-sm focus:bg-white focus:border-indigo-500" disabled>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Pilih Unit</label>
+                                <select id="inputUnit" onchange="updatePreview()" class="w-full rounded-lg border-slate-200 bg-slate-50 p-2.5 border text-sm focus:bg-white focus:border-indigo-500" disabled>
                                     <option value="">-- Pilih Unit --</option>
                                 </select>
                             </div>
                         </div>
-                        <div class="bg-indigo-50 p-3 md:p-4 rounded-xl border border-indigo-100 space-y-3">
-                            <p class="text-[10px] md:text-xs font-bold text-indigo-600 uppercase mb-2">Tetapan Tarikh & Masa</p>
-                            <div class="grid grid-cols-2 gap-2 md:gap-3">
-                                <div><label class="block text-[10px] md:text-xs text-slate-500 mb-1">a) Tarikh</label><input type="date" id="inputTarikh" onchange="updateHari()" class="w-full rounded border-slate-200 p-1.5 md:p-2 text-[10px] md:text-xs"></div>
-                                <div><label class="block text-[10px] md:text-xs text-slate-500 mb-1">b) Hari</label><input type="text" id="inputHari" readonly class="w-full rounded border-slate-200 bg-slate-200 p-1.5 md:p-2 text-[10px] md:text-xs font-bold text-slate-600 cursor-not-allowed" placeholder="Auto"></div>
+                        <div class="bg-indigo-50 p-3 rounded-xl border border-indigo-100 space-y-3">
+                            <p class="text-xs font-bold text-indigo-600 uppercase mb-2">Tetapan Tarikh & Masa</p>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div><label class="block text-xs text-slate-500 mb-1">a) Tarikh</label><input type="date" id="inputTarikh" onchange="updateHari()" class="w-full rounded border-slate-200 p-2 text-xs"></div>
+                                <div><label class="block text-xs text-slate-500 mb-1">b) Hari</label><input type="text" id="inputHari" readonly class="w-full rounded border-slate-200 bg-slate-200 p-2 text-xs font-bold text-slate-600 cursor-not-allowed" placeholder="Auto"></div>
                             </div>
-                            <div class="grid grid-cols-2 gap-2 md:gap-3">
-                                <div><label class="block text-[10px] md:text-xs text-slate-500 mb-1">c) Masa</label><input type="time" id="inputMasa" onchange="updatePreview()" class="w-full rounded border-slate-200 p-1.5 md:p-2 text-[10px] md:text-xs"></div>
-                                <div><label class="block text-[10px] md:text-xs text-slate-500 mb-1">d) Perjumpaan Minggu Ke</label><input type="number" id="inputMinggu" oninput="updatePreview()" class="w-full rounded border-slate-200 p-1.5 md:p-2 text-[10px] md:text-xs" placeholder="Contoh: 1"></div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div><label class="block text-xs text-slate-500 mb-1">c) Masa</label><input type="time" id="inputMasa" onchange="updatePreview()" class="w-full rounded border-slate-200 p-2 text-xs"></div>
+                                <div><label class="block text-xs text-slate-500 mb-1">d) Perjumpaan Minggu Ke</label><input type="number" id="inputMinggu" oninput="updatePreview()" class="w-full rounded border-slate-200 p-2 text-xs" placeholder="Contoh: 1"></div>
                             </div>
-                            <div class="grid grid-cols-2 gap-2 md:gap-3">
-                                <div><label class="block text-[10px] md:text-xs text-slate-500 mb-1">e) Bilangan Guru</label><input type="number" id="inputBilGuru" oninput="updatePreview()" class="w-full rounded border-slate-200 p-1.5 md:p-2 text-[10px] md:text-xs" placeholder="Contoh: 5"></div>
-                                <div><label class="block text-[10px] md:text-xs text-slate-500 mb-1">f) Bilangan Murid</label><input type="number" id="inputBilMurid" oninput="updatePreview()" class="w-full rounded border-slate-200 p-1.5 md:p-2 text-[10px] md:text-xs" placeholder="Contoh: 40"></div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div><label class="block text-xs text-slate-500 mb-1">e) Bilangan Guru</label><input type="number" id="inputBilGuru" oninput="updatePreview()" class="w-full rounded border-slate-200 p-2 text-xs" placeholder="Contoh: 5"></div>
+                                <div><label class="block text-xs text-slate-500 mb-1">f) Bilangan Murid</label><input type="number" id="inputBilMurid" oninput="updatePreview()" class="w-full rounded border-slate-200 p-2 text-xs" placeholder="Contoh: 40"></div>
                             </div>
                         </div>
 
-                        <!-- Senarai Peserta -->
+                        <!-- Senarai Peserta (Dipindahkan ke atas Objektif) -->
                         <div>
-                            <label class="block text-[10px] md:text-xs font-bold text-slate-500 uppercase mb-1 text-indigo-600">Senarai Kehadiran / Ahli Panitia</label>
-                            <div class="flex flex-col sm:flex-row lg:flex-col gap-2 mb-2">
-                                <select id="inputPesertaDropdown" class="w-full rounded-lg border-indigo-100 bg-indigo-50 p-2 md:p-2.5 border text-xs md:text-sm focus:bg-white focus:border-indigo-500">
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-1 text-indigo-600">Senarai Kehadiran / Ahli Panitia</label>
+                            <div class="flex flex-col gap-2 mb-2">
+                                <select id="inputPesertaDropdown" class="w-full rounded-lg border-indigo-100 bg-indigo-50 p-2.5 border text-sm focus:bg-white focus:border-indigo-500">
                                     <option value="">-- Pilih Nama Guru --</option>
                                 </select>
-                                <div class="flex gap-2 shrink-0">
-                                    <button type="button" onclick="addPeserta()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 rounded-lg text-xs font-bold transition-colors w-full sm:w-auto"><i class="fas fa-plus mr-1"></i> Tambah</button>
-                                    <button type="button" onclick="addAllPeserta()" class="bg-teal-600 hover:bg-teal-700 text-white px-3 py-2 rounded-lg text-xs font-bold transition-colors w-full sm:w-auto"><i class="fas fa-users mr-1"></i> Semua</button>
+                                <div class="flex gap-2">
+                                    <button type="button" onclick="addPeserta()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 rounded-lg text-xs font-bold transition-colors"><i class="fas fa-plus mr-1"></i> Tambah</button>
+                                    <button type="button" onclick="addAllPeserta()" class="bg-teal-600 hover:bg-teal-700 text-white px-3 py-2 rounded-lg text-xs font-bold transition-colors"><i class="fas fa-users mr-1"></i> Semua</button>
                                 </div>
                             </div>
                             <!-- Container for selected names -->
-                            <div id="selectedPesertaContainer" class="flex flex-wrap gap-2 mt-2 p-2 md:p-3 border border-indigo-100 rounded-lg min-h-[40px] md:min-h-[50px] bg-slate-50">
-                                <p class="text-[10px] md:text-xs text-slate-400 italic w-full text-center py-1">Tiada guru dipilih.</p>
+                            <div id="selectedPesertaContainer" class="flex flex-wrap gap-2 mt-2 p-3 border border-indigo-100 rounded-lg min-h-[50px] bg-slate-50">
+                                <p class="text-xs text-slate-400 italic w-full text-center py-1">Tiada guru dipilih.</p>
                             </div>
                         </div>
 
-                        <div><label class="block text-[10px] md:text-xs font-bold text-slate-500 uppercase mb-1">Aktiviti yang dijalankan</label><textarea id="inputObjektif" oninput="updatePreview()" rows="3" class="w-full rounded-lg border-slate-200 bg-slate-50 p-2 md:p-2.5 border text-xs md:text-sm"></textarea></div>
+                        <div><label class="block text-xs font-bold text-slate-500 uppercase mb-1">Aktiviti yang dijalankan</label><textarea id="inputObjektif" oninput="updatePreview()" rows="3" class="w-full rounded-lg border-slate-200 bg-slate-50 p-2.5 border text-sm"></textarea></div>
                         
                         <!-- Amalan Pendidikan Sivik (Add-on) -->
                         <div>
-                            <label class="block text-[10px] md:text-xs font-bold text-slate-500 uppercase mb-1 text-rose-600">Amalan Pendidikan Sivik</label>
-                            <div class="flex flex-col sm:flex-row lg:flex-col gap-2 mb-2">
-                                <select id="inputFocusDropdown" class="w-full rounded-lg border-rose-100 bg-rose-50 p-2 md:p-2.5 border text-xs md:text-sm focus:bg-white focus:border-rose-500">
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-1 text-rose-600">Amalan Pendidikan Sivik</label>
+                            <div class="flex flex-col gap-2 mb-2">
+                                <select id="inputFocusDropdown" class="w-full rounded-lg border-rose-100 bg-rose-50 p-2.5 border text-sm focus:bg-white focus:border-rose-500">
                                     <option value="">-- Pilih Amalan Sivik --</option>
                                 </select>
-                                <div class="flex gap-2 shrink-0">
-                                    <button type="button" onclick="addFocus()" class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-2 rounded-lg text-xs font-bold transition-colors w-full sm:w-auto"><i class="fas fa-plus mr-1"></i> Tambah</button>
-                                    <button type="button" onclick="addAllFocus()" class="bg-rose-500 hover:bg-rose-600 text-white px-3 py-2 rounded-lg text-xs font-bold transition-colors w-full sm:w-auto"><i class="fas fa-list-ul mr-1"></i> Semua</button>
+                                <div class="flex gap-2">
+                                    <button type="button" onclick="addFocus()" class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-2 rounded-lg text-xs font-bold transition-colors"><i class="fas fa-plus mr-1"></i> Tambah</button>
+                                    <button type="button" onclick="addAllFocus()" class="bg-rose-500 hover:bg-rose-600 text-white px-3 py-2 rounded-lg text-xs font-bold transition-colors"><i class="fas fa-list-ul mr-1"></i> Semua</button>
                                 </div>
                             </div>
-                            <div id="selectedFocusContainer" class="flex flex-wrap gap-2 mt-2 p-2 md:p-3 border border-rose-100 rounded-lg min-h-[40px] md:min-h-[50px] bg-slate-50">
-                                <p class="text-[10px] md:text-xs text-slate-400 italic w-full text-center py-1">Tiada amalan sivik dipilih.</p>
+                            <div id="selectedFocusContainer" class="flex flex-wrap gap-2 mt-2 p-3 border border-rose-100 rounded-lg min-h-[50px] bg-slate-50">
+                                <p class="text-xs text-slate-400 italic w-full text-center py-1">Tiada amalan sivik dipilih.</p>
                             </div>
                         </div>
 
                         <!-- Penerapan Aras KBAT (Add-on) -->
                         <div>
-                            <label class="block text-[10px] md:text-xs font-bold text-slate-500 uppercase mb-1 text-emerald-600">Penerapan Aras KBAT</label>
-                            <div class="flex flex-col sm:flex-row lg:flex-col gap-2 mb-2">
-                                <select id="inputImproveDropdown" class="w-full rounded-lg border-emerald-100 bg-emerald-50 p-2 md:p-2.5 border text-xs md:text-sm focus:bg-white focus:border-emerald-500">
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-1 text-emerald-600">Penerapan Aras KBAT</label>
+                            <div class="flex flex-col gap-2 mb-2">
+                                <select id="inputImproveDropdown" class="w-full rounded-lg border-emerald-100 bg-emerald-50 p-2.5 border text-sm focus:bg-white focus:border-emerald-500">
                                     <option value="">-- Pilih Aras KBAT --</option>
                                 </select>
-                                <div class="flex gap-2 shrink-0">
-                                    <button type="button" onclick="addImprove()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 rounded-lg text-xs font-bold transition-colors w-full sm:w-auto"><i class="fas fa-plus mr-1"></i> Tambah</button>
-                                    <button type="button" onclick="addAllImprove()" class="bg-emerald-500 hover:bg-emerald-600 text-white px-3 py-2 rounded-lg text-xs font-bold transition-colors w-full sm:w-auto"><i class="fas fa-list-ul mr-1"></i> Semua</button>
+                                <div class="flex gap-2">
+                                    <button type="button" onclick="addImprove()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 rounded-lg text-xs font-bold transition-colors"><i class="fas fa-plus mr-1"></i> Tambah</button>
+                                    <button type="button" onclick="addAllImprove()" class="bg-emerald-500 hover:bg-emerald-600 text-white px-3 py-2 rounded-lg text-xs font-bold transition-colors"><i class="fas fa-list-ul mr-1"></i> Semua</button>
                                 </div>
                             </div>
-                            <div id="selectedImproveContainer" class="flex flex-wrap gap-2 mt-2 p-2 md:p-3 border border-emerald-100 rounded-lg min-h-[40px] md:min-h-[50px] bg-slate-50">
-                                <p class="text-[10px] md:text-xs text-slate-400 italic w-full text-center py-1">Tiada KBAT dipilih.</p>
+                            <div id="selectedImproveContainer" class="flex flex-wrap gap-2 mt-2 p-3 border border-emerald-100 rounded-lg min-h-[50px] bg-slate-50">
+                                <p class="text-xs text-slate-400 italic w-full text-center py-1">Tiada KBAT dipilih.</p>
                             </div>
                         </div>
 
                         <!-- Pelaksanaan Aktiviti PIKeBM (Add-on) -->
                         <div>
-                            <label class="block text-[10px] md:text-xs font-bold text-slate-500 uppercase mb-1 text-amber-600">Pelaksanaan Aktiviti PIKeBM</label>
-                            <div class="flex flex-col sm:flex-row lg:flex-col gap-2 mb-2">
-                                <select id="inputShareDropdown" class="w-full rounded-lg border-amber-100 bg-amber-50 p-2 md:p-2.5 border text-xs md:text-sm focus:bg-white focus:border-amber-500">
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-1 text-amber-600">Pelaksanaan Aktiviti PIKeBM</label>
+                            <div class="flex flex-col gap-2 mb-2">
+                                <select id="inputShareDropdown" class="w-full rounded-lg border-amber-100 bg-amber-50 p-2.5 border text-sm focus:bg-white focus:border-amber-500">
                                     <option value="">-- Pilih Aktiviti PIKeBM --</option>
                                 </select>
-                                <div class="flex gap-2 shrink-0">
-                                    <button type="button" onclick="addShare()" class="bg-amber-600 hover:bg-amber-700 text-white px-3 py-2 rounded-lg text-xs font-bold transition-colors w-full sm:w-auto"><i class="fas fa-plus mr-1"></i> Tambah</button>
-                                    <button type="button" onclick="addAllShare()" class="bg-amber-500 hover:bg-amber-600 text-white px-3 py-2 rounded-lg text-xs font-bold transition-colors w-full sm:w-auto"><i class="fas fa-list-ul mr-1"></i> Semua</button>
+                                <div class="flex gap-2">
+                                    <button type="button" onclick="addShare()" class="bg-amber-600 hover:bg-amber-700 text-white px-3 py-2 rounded-lg text-xs font-bold transition-colors"><i class="fas fa-plus mr-1"></i> Tambah</button>
+                                    <button type="button" onclick="addAllShare()" class="bg-amber-500 hover:bg-amber-600 text-white px-3 py-2 rounded-lg text-xs font-bold transition-colors"><i class="fas fa-list-ul mr-1"></i> Semua</button>
                                 </div>
                             </div>
-                            <div id="selectedShareContainer" class="flex flex-wrap gap-2 mt-2 p-2 md:p-3 border border-amber-100 rounded-lg min-h-[40px] md:min-h-[50px] bg-slate-50">
-                                <p class="text-[10px] md:text-xs text-slate-400 italic w-full text-center py-1">Tiada aktiviti PIKeBM dipilih.</p>
+                            <div id="selectedShareContainer" class="flex flex-wrap gap-2 mt-2 p-3 border border-amber-100 rounded-lg min-h-[50px] bg-slate-50">
+                                <p class="text-xs text-slate-400 italic w-full text-center py-1">Tiada aktiviti PIKeBM dipilih.</p>
                             </div>
                         </div>
 
                         <!-- Refleksi -->
-                        <div><label class="block text-[10px] md:text-xs font-bold text-slate-500 uppercase mb-1">Refleksi</label><textarea id="inputRefleksi" oninput="updatePreview()" rows="3" class="w-full rounded-lg border-slate-200 bg-slate-50 p-2 md:p-2.5 border text-xs md:text-sm"></textarea></div>
-                       
+                        <div><label class="block text-xs font-bold text-slate-500 uppercase mb-1">Refleksi</label><textarea id="inputRefleksi" oninput="updatePreview()" rows="3" class="w-full rounded-lg border-slate-200 bg-slate-50 p-2.5 border text-sm"></textarea></div>
+                        
                         <div>
-                            <label class="block text-[10px] md:text-xs font-bold text-slate-500 uppercase mb-1">Disediakan Oleh <span class="text-red-500">*</span></label>
-                            <select id="inputNama" onchange="updatePreview()" class="w-full rounded-lg border-slate-200 bg-slate-50 p-2 md:p-2.5 border text-xs md:text-sm focus:bg-white focus:border-indigo-500">
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Disediakan Oleh <span class="text-red-500">*</span></label>
+                            <select id="inputNama" onchange="updatePreview()" class="w-full rounded-lg border-slate-200 bg-slate-50 p-2.5 border text-sm focus:bg-white focus:border-indigo-500">
                                 <option value="">-- Pilih Nama Guru --</option>
                             </select>
                         </div>
@@ -422,40 +414,39 @@ body {
                 </div>
 
                 <!-- UPLOAD SECTION (IMAGE & PDF) -->
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 md:p-6">
-                    <h2 class="text-base md:text-lg font-bold text-slate-800 mb-4 flex items-center gap-2"><span class="bg-rose-100 text-rose-600 p-2 rounded-lg"><i class="fas fa-paperclip"></i></span> Lampiran / Bukti</h2>
-                   
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                    <h2 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2"><span class="bg-rose-100 text-rose-600 p-2 rounded-lg"><i class="fas fa-paperclip"></i></span> Lampiran / Bukti</h2>
+                    
                     <!-- Image Upload -->
                     <div class="mb-6">
-                        <label class="block text-[10px] md:text-xs font-bold text-slate-500 uppercase mb-2">1. Gambar Aktiviti</label>
-                        <div class="bg-slate-50 p-3 md:p-4 rounded-xl border border-dashed border-slate-300">
-                            <input type="file" id="imgUpload" accept="image/*" class="block w-full text-[10px] md:text-xs text-slate-500 file:mr-2 file:md:mr-4 file:py-1.5 file:md:py-2 file:px-3 file:md:px-4 file:rounded-full file:border-0 file:text-[10px] file:md:text-xs file:font-semibold file:bg-rose-50 file:text-rose-700 hover:file:bg-rose-100 mb-3">
-                            <input type="text" id="imgDesc" placeholder="Keterangan gambar..." class="w-full rounded-lg border-slate-200 shadow-sm p-2 border text-[10px] md:text-xs mb-3">
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-2">1. Gambar Aktiviti</label>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-dashed border-slate-300">
+                            <input type="file" id="imgUpload" accept="image/*" class="block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-rose-50 file:text-rose-700 hover:file:bg-rose-100 mb-3">
+                            <input type="text" id="imgDesc" placeholder="Keterangan gambar..." class="w-full rounded-lg border-slate-200 shadow-sm p-2 border text-xs mb-3">
                             <button onclick="addImage()" class="w-full bg-slate-800 hover:bg-slate-900 text-white py-2 px-4 rounded-lg text-xs font-bold transition-colors uppercase tracking-wider"><i class="fas fa-plus mr-1"></i> Tambah Gambar</button>
                         </div>
-                        <div class="mt-2 space-y-2" id="imageListControl"><p class="text-[10px] md:text-xs text-slate-400 italic text-center">Belum ada gambar.</p></div>
+                        <div class="mt-2 space-y-2" id="imageListControl"><p class="text-xs text-slate-400 italic text-center">Belum ada gambar.</p></div>
                     </div>
 
                     <!-- PDF Upload -->
                     <div>
-                        <label class="block text-[10px] md:text-xs font-bold text-slate-500 uppercase mb-2">2. Fail PDF (Kehadiran/Bahan)</label>
-                        <div class="bg-slate-50 p-3 md:p-4 rounded-xl border border-dashed border-slate-300">
-                            <p class="text-[9px] md:text-[10px] text-slate-500 mb-2 italic">* PDF akan digabungkan secara automatik sebagai muka surat seterusnya.</p>
-                            <input type="file" id="pdfUpload" accept="application/pdf" onchange="handlePdfUpload(this)" class="block w-full text-[10px] md:text-xs text-slate-500 file:mr-2 file:md:mr-4 file:py-1.5 file:md:py-2 file:px-3 file:md:px-4 file:rounded-full file:border-0 file:text-[10px] file:md:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-2">2. Fail PDF (Kehadiran/Bahan)</label>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-dashed border-slate-300">
+                            <p class="text-[10px] text-slate-500 mb-2 italic">* PDF akan digabungkan secara automatik sebagai muka surat seterusnya.</p>
+                            <input type="file" id="pdfUpload" accept="application/pdf" onchange="handlePdfUpload(this)" class="block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
                         </div>
-                        <div id="pdfUploadStatus" class="mt-2 text-[10px] md:text-xs text-center text-slate-500 italic">Tiada PDF dipilih</div>
+                        <div id="pdfUploadStatus" class="mt-2 text-xs text-center text-slate-500 italic">Tiada PDF dipilih</div>
                     </div>
                 </div>
             </div>
 
-            <!-- PREVIEW AREA (RESPONSIVE SCALING CONTAINER) -->
-            <!-- Container ini penting untuk paparan responsif di telefon pintar -->
-            <div class="lg:col-span-7 xl:col-span-8 flex justify-center bg-slate-200 p-2 sm:p-4 lg:p-8 rounded-3xl shadow-inner w-full overflow-hidden" id="previewWrapper">
+            <!-- PREVIEW AREA -->
+            <div class="lg:col-span-8 flex justify-center bg-slate-200 p-4 lg:p-8 rounded-3xl overflow-x-auto shadow-inner">
                 <div id="pdfContent">
-                   
+                    
                     <!-- PAGE 1: MAKLUMAT -->
                     <div class="a4-page">
-                       
+                        
                         <!-- Header & Title -->
                         <div class="flex items-center justify-between border-b-2 border-indigo-900 pb-3 mb-4">
                             <div class="flex items-center gap-4">
@@ -507,7 +498,7 @@ body {
                             <div class="artistic-box border-emerald"><div class="info-label text-emerald-700">Penerapan Aras KBAT</div><div id="prevImprove" class="info-value text-[12px] font-medium leading-tight">...</div></div>
                             <div class="artistic-box border-amber"><div class="info-label text-amber-700">Pelaksanaan Aktiviti PIKeBM</div><div id="prevShare" class="info-value text-[12px] font-medium leading-tight">...</div></div>
                             <div class="artistic-box border-slate-400"><div class="info-label text-slate-600">Refleksi</div><div id="prevRefleksi" class="info-value text-[12px] font-medium leading-tight text-justify">...</div></div>
-                           
+                            
                             <!-- Senarai Peserta Preview -->
                             <div id="pesertaSection" class="bg-indigo-50 border border-indigo-200 rounded-lg p-3 shadow-sm hidden">
                                 <h3 class="text-indigo-800 font-bold text-[10px] uppercase mb-1 border-b border-indigo-200 pb-1">
@@ -539,22 +530,21 @@ body {
                                 <div class="col-span-2 text-center py-20 text-slate-400 border-2 border-dashed border-slate-300 rounded-xl bg-white/50"><i class="fas fa-image text-4xl mb-2 text-slate-300"></i><p class="font-medium">Gambar aktiviti akan muncul di sini</p></div>
                             </div>
                         </div>
-                       
+                        
                         <!-- Footer Page 2 (Tandatangan & Disemak Oleh) -->
-                        <div class="mt-8 pt-4 border-t-2 border-slate-300 flex flex-col justify-between h-full">
-                            <div class="flex gap-24 justify-center mt-4">
-                                <div class="w-48 text-center">
-                                    <p class="text-[10px] text-slate-500 mb-1 uppercase tracking-wide font-bold text-left">Disediakan Oleh:</p>
-                                    <p id="prevNama" class="text-sm font-bold text-slate-900 uppercase mt-12 text-left">...</p>
-                                    <div class="mt-1 border-b border-slate-400 w-full"></div>
+                        <div class="mt-8 pt-4 border-t-2 border-slate-300 flex justify-between items-end">
+                            <div class="flex gap-16 md:gap-50">
+                                <div class="w-48">
+                                    <p class="text-[10px] text-slate-500 mb-1 uppercase tracking-wide font-bold">Disediakan Oleh:</p>
+                                    <p id="prevNama" class="text-sm font-bold text-slate-900 uppercase mt-8">...</p>
                                 </div>
-                                <div class="w-48 text-center">
-                                    <p class="text-[10px] text-slate-500 mb-1 uppercase tracking-wide font-bold text-left">Disemak Oleh:</p>
+                                <div class="w-48">
+                                    <p class="text-[10px] text-slate-500 mb-1 uppercase tracking-wide font-bold">Disemak Oleh:</p>
                                     <!-- Line kosong untuk signature & cop -->
-                                    <div class="mt-[4.5rem] border-b-2 border-dotted border-slate-400 w-full"></div>
+                                    <div class="mt-12 border-b-2 border-dotted border-slate-400 w-full"></div>
                                 </div>
                             </div>
-                            <p class="text-[10px] text-slate-500 font-medium text-right mt-4">© All Right Reserved by SK FELCRA SUNGAI ARA</p>
+                            <p class="text-[10px] text-slate-500 font-medium">© All Right Reserved by SK FELCRA SUNGAI ARA</p>
                         </div>
                     </div>
 
@@ -596,30 +586,6 @@ body {
             "Kelab Persatuan": [],
             "Sukan Permainan": []
         };
-
-        // --- FUNGSI SCALING PREVIEW (RESPONSIVE) ---
-        function scalePreview() {
-            const wrapper = document.getElementById('previewWrapper');
-            const content = document.getElementById('pdfContent');
-            if (!wrapper || !content) return;
-            
-            // Get padding of wrapper to maintain exact visual spacing
-            const padding = window.innerWidth >= 1024 ? 64 : (window.innerWidth >= 640 ? 32 : 16); 
-            const wrapperWidth = wrapper.clientWidth - padding;
-            const contentWidth = 794; // Fixed width 210mm in pixels (~96dpi)
-            
-            if (wrapperWidth < contentWidth) {
-                const scale = wrapperWidth / contentWidth;
-                content.style.transform = `scale(${scale})`;
-                // Calculate correct wrapper height since transform scale doesn't affect parent flow
-                wrapper.style.height = `${(content.offsetHeight * scale) + padding}px`;
-            } else {
-                content.style.transform = 'none';
-                wrapper.style.height = 'auto';
-            }
-        }
-        
-        window.addEventListener('resize', scalePreview);
 
         // Initialize Reference Data
         function initReferenceData() {
@@ -689,9 +655,6 @@ body {
                     console.error("CSV Parsing Error:", err);
                 }
             });
-            
-            // Panggil scale mula-mula
-            setTimeout(scalePreview, 500);
         }
         document.addEventListener("DOMContentLoaded", initReferenceData);
 
@@ -733,7 +696,7 @@ body {
         // --- DATE FORMATTER (Strictly DD/MM/YYYY + Timezone Safe) ---
         function formatDateOnly(val) {
             if(!val) return '-';
-           
+            
             // Check if it's strictly YYYY-MM-DD (from input)
             if (/^\d{4}-\d{2}-\d{2}$/.test(val)) {
                 const parts = val.split('-');
@@ -743,7 +706,7 @@ body {
             // Fallback for full timestamps (from CSV) with Malaysia Timezone
             const d = new Date(val);
             if(isNaN(d.getTime())) return val;
-           
+            
             return new Intl.DateTimeFormat('en-GB', {
                 day: '2-digit',
                 month: '2-digit',
@@ -772,7 +735,7 @@ body {
             document.getElementById('prevTajuk').innerText = document.getElementById('inputTajuk').value || '...';
             document.getElementById('prevKategori').innerText = document.getElementById('inputKategori').value || '...';
             document.getElementById('prevUnit').innerText = document.getElementById('inputUnit').value || '...';
-           
+            
             const formatDateInput = (id) => {
                 const val = document.getElementById(id).value;
                 if(!val) return '-';
@@ -786,7 +749,7 @@ body {
             document.getElementById('prevMinggu').innerText = document.getElementById('inputMinggu').value || '-';
             document.getElementById('prevBilGuru').innerText = document.getElementById('inputBilGuru').value || '-';
             document.getElementById('prevBilMurid').innerText = document.getElementById('inputBilMurid').value || '-';
-           
+            
             document.getElementById('prevObjektif').innerText = document.getElementById('inputObjektif').value || '...';
             document.getElementById('prevRefleksi').innerText = document.getElementById('inputRefleksi').value || '...';
             document.getElementById('prevNama').innerText = document.getElementById('inputNama').value || '(Nama Guru)';
@@ -795,11 +758,11 @@ body {
             document.getElementById('prevFocus').innerText = selectedFocus.length > 0 ? selectedFocus.join(', ') : '...';
             document.getElementById('prevImprove').innerText = selectedImprove.length > 0 ? selectedImprove.join(', ') : '...';
             document.getElementById('prevShare').innerText = selectedShare.length > 0 ? selectedShare.join(', ') : '...';
-           
+            
             // Preview Senarai Peserta (Multi-Select) - Dikekalkan format senarai (bullet)
             const pesertaDiv = document.getElementById('prevPeserta');
             const pesertaSection = document.getElementById('pesertaSection');
-           
+            
             if (selectedPeserta.length > 0) {
                 pesertaSection.classList.remove('hidden');
                 pesertaDiv.innerHTML = selectedPeserta.map(n => `<div>• ${n}</div>`).join('');
@@ -807,8 +770,6 @@ body {
                 pesertaSection.classList.add('hidden');
                 pesertaDiv.innerHTML = '';
             }
-            
-            setTimeout(scalePreview, 50); // Scale the preview dynamically
         }
 
         // --- PESERTA HANDLING (ADD-ON) ---
@@ -946,7 +907,6 @@ body {
                         <i class="fas fa-image text-4xl mb-2 text-slate-300"></i>
                         <p class="font-medium">Gambar aktiviti akan muncul di sini</p>
                     </div>`;
-                setTimeout(scalePreview, 50);
                 return;
             }
 
@@ -961,9 +921,7 @@ body {
                 `;
                 grid.appendChild(div);
             });
-            setTimeout(scalePreview, 50); // Resize preview once images are added
         }
-        
         function renderImageListControl() {
             const list = document.getElementById('imageListControl');
             list.innerHTML = '';
@@ -1020,7 +978,7 @@ body {
                     // Create A4 Page Wrapper for each PDF page
                     const pageDiv = document.createElement('div');
                     pageDiv.className = 'a4-page pdf-attachment-page page-break';
-                   
+                    
                     // Header for attachment pages
                     pageDiv.innerHTML = `
                         <div class="flex items-center justify-between border-b-2 border-slate-300 pb-2 mb-4">
@@ -1054,7 +1012,6 @@ body {
                 }
 
                 container.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                setTimeout(scalePreview, 200);
 
             } catch (error) {
                 console.error("PDF Render Error:", error);
@@ -1223,13 +1180,13 @@ body {
 
                 const statusCell = document.getElementById(`status-cell-${rowIndex}`);
                 const actionCell = document.getElementById(`action-cell-${rowIndex}`);
-               
+                
                 if(statusCell) statusCell.innerHTML = '<span class="bg-teal-100 text-teal-800 text-[10px] px-2 py-1 rounded-full font-bold uppercase tracking-wide border border-teal-200 animate-pulse">DISEMAK</span>';
                 if(actionCell) actionCell.innerHTML = `<span class="text-emerald-600 text-xs font-bold animate-fade-in"><i class="fas fa-check-circle"></i> Selesai</span>`;
 
                 const Toast = Swal.mixin({ toast: true, position: 'top-end', showConfirmButton: false, timer: 3000 });
                 Toast.fire({ icon: 'success', title: 'Status berjaya dikemaskini!' });
-               
+                
                 const rowInArray = allAdminReports[rowIndex - 2];
                 if(rowInArray) rowInArray['Status'] = 'TELAH DISEMAK';
 
@@ -1288,7 +1245,7 @@ body {
                 }
             }
         }
-       
+        
         function displaySearchResults(reports) {
             const panel = document.getElementById('searchResultPanel');
             const tbody = document.getElementById('searchTableBody');
@@ -1297,20 +1254,21 @@ body {
                 const dateStr = formatDateOnly(report.timestamp);
                 const statusBadge = report.status === 'HANTAR' ? '<span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded font-bold">HANTAR</span>' : (report.status === 'TELAH DISEMAK' ? '<span class="bg-teal-100 text-teal-800 text-xs px-2 py-1 rounded font-bold">DISEMAK</span>' : '<span class="bg-slate-100 text-slate-600 text-xs px-2 py-1 rounded font-bold">DRAFT</span>');
                 
+                let linkRaw = report.pdfLink || '';
                 let linkHtml = '<span class="text-slate-300 text-xs">-</span>';
-                if (report.pdfLink && report.pdfLink.startsWith('http')) {
-                    linkHtml = `<a href="${report.pdfLink}" target="_blank" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-rose-50 text-rose-600 hover:bg-rose-100 border border-rose-100" title="Lihat PDF"><i class="fas fa-file-pdf"></i></a>`;
+                if (linkRaw && linkRaw.startsWith('http')) {
+                    linkHtml = `<a href="${linkRaw}" target="_blank" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-rose-50 text-rose-600 hover:bg-rose-100 border border-rose-100" title="Lihat PDF"><i class="fas fa-file-pdf"></i></a>`;
                 }
 
                 const tr = document.createElement('tr');
-                tr.innerHTML = `<td>${dateStr}</td><td class="font-medium">${report.tajuk}</td><td class="text-center">${linkHtml}</td><td>${statusBadge}</td><td><div class="flex gap-2"><button onclick='loadReportForEdit(${JSON.stringify(report).replace(/'/g, "&#39;")})' class="bg-blue-500 text-white px-2 py-1 rounded text-xs hover:bg-blue-600"><i class="fas fa-edit"></i></button><button onclick="deleteReport('${report.rowIndex}')" class="bg-red-500 text-white px-2 py-1 rounded text-xs hover:bg-red-600"><i class="fas fa-trash"></i></button></div></td>`;
+                tr.innerHTML = `<td>${dateStr}</td><td class="font-medium">${report.tajuk}</td><td class="text-center">${linkHtml}</td><td>${statusBadge}</td><td><div class="flex gap-2"><button onclick='loadReportForEdit(${JSON.stringify(report)})' class="bg-blue-500 text-white px-2 py-1 rounded text-xs hover:bg-blue-600"><i class="fas fa-edit"></i></button><button onclick="deleteReport('${report.rowIndex}')" class="bg-red-500 text-white px-2 py-1 rounded text-xs hover:bg-red-600"><i class="fas fa-trash"></i></button></div></td>`;
                 tbody.appendChild(tr);
             });
             panel.style.display = 'block'; panel.scrollIntoView({ behavior: 'smooth' });
         }
-       
+        
         function closeSearchPanel() { document.getElementById('searchResultPanel').style.display = 'none'; }
-       
+        
         function loadReportForEdit(report) {
             document.getElementById('rowIndex').value = report.rowIndex;
             document.getElementById('existingPdfLink').value = report.pdfLink || "";
@@ -1382,31 +1340,18 @@ body {
             document.getElementById('pdfUploadStatus').innerText = 'Tiada PDF dipilih';
             updatePreview();
         }
-       
+        
         async function handleSubmission() {
             if (!document.getElementById('inputTajuk').value) { Swal.fire('Ralat', 'Isi tajuk.', 'warning'); return; }
             if (!document.getElementById('inputNama').value) { Swal.fire('Ralat', 'Sila isi Nama Guru.', 'warning'); return; }
             const loader = document.getElementById('loadingOverlay'); loader.style.display = 'flex'; document.getElementById('loadingText').innerText = "Menjana PDF...";
             try {
                 const element = document.getElementById('pdfContent');
-                const wrapper = document.getElementById('previewWrapper');
-                
-                // 1. Simpan transform/scale asal untuk dikembalikan nanti
-                const originalTransform = element.style.transform;
-                const originalHeight = wrapper.style.height;
-
-                // 2. Reset format transform supaya HTML2PDF dapat mencetak 210mm High-Res sebenar!
-                element.style.transform = 'none';
-                wrapper.style.height = 'auto';
-
-                // Beri sedikit masa untuk pelayar (*browser*) merender saiz asal
-                await new Promise(r => setTimeout(r, 100));
-
                 const opt = {
                     margin: 0,
                     filename: 'temp.pdf',
                     image: { type: 'jpeg', quality: 0.98 },
-                    html2canvas: { scale: 2, useCORS: true, scrollY: 0, letterRendering: true, allowTaint: false, windowWidth: 794 },
+                    html2canvas: { scale: 2, useCORS: true, scrollY: 0, letterRendering: true, allowTaint: false },
                     jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
                     pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
                 };
@@ -1418,15 +1363,11 @@ body {
                     new Uint8Array(arrayBuffer).reduce((data, byte) => data + String.fromCharCode(byte), '')
                 );
 
-                // 3. Kembalikan saiz *scale* kepada asal
-                element.style.transform = originalTransform;
-                wrapper.style.height = originalHeight;
-
                 const tajuk = document.getElementById('inputTajuk').value;
                 const rawDate = document.getElementById('inputTarikh').value || new Date().toISOString().slice(0,10);
                 const dateStr = rawDate.replace(/-/g,'');
                 const formattedTarikh = formatDateOnly(document.getElementById('inputTarikh').value);
-               
+                
                 const payload = {
                     action: 'SEND',
                     rowIndex: document.getElementById('rowIndex').value,
